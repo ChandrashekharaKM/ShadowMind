@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShadowMind Engine | Enterprise Organizational Memory & Temporal Reasoning</title>
+    <meta name="description" content="Sleek temporal reasoning and organizational memory engine with hybrid vector search and contradiction analysis.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background Blobs -->
+    <div class="blob blob-1" id="ambient-blob-1"></div>
+    <div class="blob blob-2" id="ambient-blob-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+                <div class="brand-text">
+                    <h1 id="app-title">SHADOW<span class="gradient-text">MIND</span></h1>
+                    <p class="subtitle">Temporal Reasoning & Organizational Memory Engine</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-pulse" id="backend-status-badge">
+                    <i class="fa-solid fa-circle"></i> Connected
+                </span>
+                <span class="badge badge-accent">v1.0 Production</span>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Actions -->
+            <section class="panel-left" aria-label="Ingestion and Search Operations">
+                
+                <!-- Ingestion Section -->
+                <div class="card glass-card" id="ingest-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-cloud-arrow-up icon-purple"></i> Ingest Document</h2>
+                        <p class="card-subtitle">Upload engineering logs, markdown docs, or team reports</p>
+                    </div>
+                    
+                    <form id="ingest-form" class="action-form">
+                        <div class="form-group">
+                            <label for="team-input"><i class="fa-solid fa-users"></i> Owner Team</label>
+                            <input type="text" id="team-input" placeholder="e.g., Team A, DevOps, Security" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="source-input"><i class="fa-solid fa-file-invoice"></i> Document Source</label>
+                            <input type="text" id="source-input" placeholder="e.g., wiki-database-migration-v2.md" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-file-import"></i> Document File</label>
+                            <div class="file-drop-zone" id="file-drop-zone">
+                                <i class="fa-solid fa-file-lines drop-icon"></i>
+                                <p class="drop-text">Drag & drop your file here or <span class="highlight">browse</span></p>
+                                <p class="file-hint">Accepts .txt, .md, .log files (UTF-8)</p>
+                                <input type="file" id="file-uploader" accept=".txt,.md,.log" required style="display:none;">
+                            </div>
+                            <div class="file-name-preview" id="file-name-preview" style="display: none;">
+                                <i class="fa-solid fa-circle-check"></i> <span id="selected-file-name">file_name.md</span>
+                                <button type="button" class="btn-clear-file" id="btn-clear-file" aria-label="Clear selected file"><i class="fa-solid fa-times"></i></button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow" id="btn-ingest">
+                            <span class="btn-text">Ingest & Chunk Document</span>
+                            <span class="btn-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Processing...</span>
+                        </button>
+                    </form>
+                    
+                    <!-- Ingestion Status Panel -->
+                    <div class="ingest-status-box" id="ingest-status-box" style="display: none;">
+                        <div class="status-header">
+                            <span class="status-title"><i class="fa-solid fa-circle-check text-green"></i> Ingestion Successful</span>
+                            <span class="doc-id" id="status-doc-id">DOC-ID: ...</span>
+                        </div>
+                        <div class="status-stats">
+                            <div class="stat-pill">
+                                <span class="stat-val" id="stat-parents">0</span>
+                                <span class="stat-lbl">Parent Chunks</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-val" id="stat-children">0</span>
+                                <span class="stat-lbl">Child Chunks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Section -->
+                <div class="card glass-card" id="query-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-magnifying-glass icon-blue"></i> Temporal Memory Query</h2>
+                        <p class="card-subtitle">Perform dense-sparse hybrid query with fact-checking</p>
+                    </div>
+                    
+                    <form id="query-form" class="action-form">
+                        <div class="form-group">
+                            <label for="query-input"><i class="fa-solid fa-keyboard"></i> Enterprise System Query</label>
+                            <textarea id="query-input" placeholder="e.g., Why did Team A migrate from MongoDB to PostgreSQL?" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="query-team-filter"><i class="fa-solid fa-filter"></i> Team Filter <span class="optional">(Optional)</span></label>
+                            <input type="text" id="query-team-filter" placeholder="Filter by team (e.g., Team A)">
+                        </div>
+
+                        <button type="submit" class="btn btn-secondary btn-glow" id="btn-query">
+                            <span class="btn-text">Search & Analyze Memory</span>
+                            <span class="btn-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Retrieving...</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Panel: Outputs -->
+            <section class="panel-right" aria-label="Synthesis and Reasoning Reports">
+                
+                <!-- Welcome/Placeholder Panel -->
+                <div class="placeholder-container" id="output-placeholder">
+                    <div class="placeholder-graphics">
+                        <i class="fa-solid fa-cubes-stacked floating-cube-1"></i>
+                        <i class="fa-solid fa-clock-rotate-left floating-cube-2"></i>
+                        <i class="fa-solid fa-shield-halved floating-cube-3"></i>
+                    </div>
+                    <h3>Engine Idle</h3>
+                    <p>Enter a temporal query or ingest your team's markdown logs. The Temporal Reasoning engine will dynamically resolve timelines and flag contradictions.</p>
+                </div>
+
+                <!-- Active Output Workspace (Hidden by default) -->
+                <div class="output-workspace" id="output-workspace" style="display: none;">
+                    
+                    <!-- Confidence & Answer block -->
+                    <div class="card glass-card result-main-card">
+                        <div class="result-header-row">
+                            <div class="result-header">
+                                <span class="result-tag">SYNTHESIZED ARCHIVAL ANSWER</span>
+                            </div>
+                            <div class="confidence-meter-container">
+                                <span class="confidence-label">Confidence:</span>
+                                <div class="confidence-bar-bg">
+                                    <div class="confidence-bar-fill" id="confidence-bar-fill" style="width: 85%;"></div>
+                                </div>
+                                <span class="confidence-value" id="confidence-value">85%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="synthesized-answer" id="synthesized-answer">
+                            <!-- Answer text inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Contradiction Warning Panel (Only visible when contradiction detected) -->
+                    <div class="contradiction-alert-card" id="contradiction-alert-card" style="display: none;">
+                        <div class="alert-header">
+                            <div class="alert-title-group">
+                                <i class="fa-solid fa-triangle-exclamation alert-icon animate-pulse"></i>
+                                <span>FACTUAL CONTRADICTION DETECTED</span>
+                            </div>
+                            <span class="alert-status">CRITICAL WARNING</span>
+                        </div>
+                        <div class="alert-details" id="contradiction-details">
+                            <!-- Contradiction details inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Chronological Timeline Reconstruction -->
+                    <div class="card glass-card timeline-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left icon-green"></i> Reconstructed Chronological Timeline</h3>
+                            <p class="card-subtitle">Synthesized timeline from retrieved archival fragments</p>
+                        </div>
+                        
+                        <div class="timeline-visual-container">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-events-list" id="timeline-events-list">
+                                <!-- Timeline events inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Retrieved Sources & Snippets -->
+                    <div class="card glass-card sources-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-layer-group icon-cyan"></i> Retrieved Hybrid Vector Sources</h3>
+                            <p class="card-subtitle">Prefetched Dense/Sparse matches blended using Qdrant Reciprocal Rank Fusion (RRF)</p>
+                        </div>
+                        
+                        <div class="sources-list" id="sources-list">
+                            <!-- Source cards inserted here -->
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>ShadowMind Engine &bull; Qdrant Reciprocal Rank Fusion &bull; BGE-M3 Dense-Sparse Hybrid Search</p>
+        </footer>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
